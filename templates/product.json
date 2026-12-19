@@ -270,7 +270,7 @@
               "type": "text",
               "name": "Shipping & returns",
               "settings": {
-                "text": "<p><strong>Free U.S. shipping on orders over $99</strong><br>Ships Monday\u2013Friday. Printed in-house in San Diego, CA &amp; Charlotte, NC.<br>30-day returns on unworn, unwashed items. <a href=\"/pages/faq\">Details</a></p>",
+                "text": "<p><strong>Free U.S. shipping on orders over $99</strong><br>Ships Monday–Friday. Printed in-house in San Diego, CA &amp; Charlotte, NC.<br>30-day returns on unworn, unwashed items. <a href=\"/pages/faq\">Details</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -290,6 +290,14 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "inventory_ag2g": {
+              "type": "product-inventory",
+              "settings": {
+                "inventory_threshold": 10,
+                "show_inventory_quantity": true
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -297,6 +305,7 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "size_guide_ag2g",
+            "inventory_ag2g",
             "buy_buttons_eYQEYi",
             "trust_ag2g",
             "text_aEtTtq"
@@ -321,7 +330,8 @@
         "limit_details_width": false,
         "gap": 48,
         "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-end": 0,
+        "enable_sticky_add_to_cart": true
       }
     },
     "product_recommendations_qggXJq": {

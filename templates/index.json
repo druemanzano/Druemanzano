@@ -943,7 +943,7 @@
             "line_height": "0.8",
             "letter_spacing": "-0.03em",
             "case": "uppercase",
-            "text_effect": "reveal"
+            "text_effect": "none"
           }
         }
       },
