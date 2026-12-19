@@ -1,0 +1,113 @@
+{%- liquid
+  assign product = section.settings.product
+  if product == blank and section.settings.collection != blank
+    assign product = section.settings.collection.products.first
+  endif
+-%}
+{%- if product != blank -%}
+  {%- liquid
+    assign variant = product.selected_or_first_available_variant
+    assign model = product.media | where: 'media_type', 'model' | first
+    assign second_image = product.images[1]
+    assign save_pct = 0
+    if variant.compare_at_price > variant.price
+      assign save_pct = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price | floor
+    endif
+    assign size_option = product.options_with_values | first
+  -%}
+  <section class="ag2g-section ag2g-dark ag2g-spot" aria-labelledby="ag2g-spot-{{ section.id }}">
+    {%- if section.settings.ghost_text != blank -%}
+      <p class="ag2g-spot__ghost" aria-hidden="true">{{ section.settings.ghost_text | escape }}</p>
+    {%- endif -%}
+    <div class="ag2g-wrap ag2g-spot__grid">
+      <div class="ag2g-spot__stage" data-ag2g-tilt data-ag2g-reveal>
+        <div class="ag2g-tilt">
+          <a class="ag2g-tilt__plate" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+            {%- render 'ag2g-image', image: product.featured_image, sizes: '(min-width: 900px) 40vw, 80vw', alt: product.title -%}
+            {%- if model != blank -%}
+              {{ model | model_viewer_tag: reveal: 'auto', toggleable: true }}
+            {%- endif -%}
+          </a>
+          {%- if second_image != blank and model == blank -%}
+            <div class="ag2g-tilt__thumb" aria-hidden="true">
+              <img src="{{ second_image | image_url: width: 480 }}" width="480" height="480" alt="" loading="lazy" decoding="async">
+            </div>
+          {%- endif -%}
+          {%- if section.settings.chip_title != blank -%}
+            <p class="ag2g-tilt__chip ag2g-tilt__chip--a"><strong>{{ section.settings.chip_title | escape }}</strong>{{ section.settings.chip_text | escape }}</p>
+          {%- endif -%}
+          {%- if save_pct > 0 -%}
+            <p class="ag2g-tilt__chip ag2g-tilt__chip--b"><strong>-{{ save_pct }}%</strong>Sale price</p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="ag2g-spot__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="ag2g-eyebrow" data-ag2g-reveal>{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 class="ag2g-display ag2g-spot__title" id="ag2g-spot-{{ section.id }}" data-ag2g-reveal style="--i: 1">
+          <a href="{{ product.url }}">{{ section.settings.heading | default: product.title | escape }}</a>
+        </h2>
+        <p class="ag2g-spot__meta" data-ag2g-reveal style="--i: 2">
+          <span>{{ variant.price | money }}</span>
+          {%- if save_pct > 0 -%}
+            <s><span class="visually-hidden">Regular price </span>{{ variant.compare_at_price | money }}</s>
+            <span class="ag2g-spot__save">Save {{ save_pct }}%</span>
+          {%- endif -%}
+        </p>
+        {%- if section.settings.text != blank -%}
+          <p class="ag2g-spot__text" data-ag2g-reveal style="--i: 3">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+        {%- if product.has_only_default_variant == false and size_option != blank -%}
+          <div class="ag2g-spot__sizes" data-ag2g-reveal style="--i: 4">
+            <span class="ag2g-spot__sizes-label" id="ag2g-sizes-{{ section.id }}">Pick your {{ size_option.name | downcase | escape }}</span>
+            <ul class="ag2g-chips" aria-labelledby="ag2g-sizes-{{ section.id }}">
+              {%- for v in product.variants limit: 8 -%}
+                <li>
+                  {%- if v.available -%}
+                    <a class="ag2g-chip" href="{{ v.url }}">{{ v.option1 | escape }}</a>
+                  {%- else -%}
+                    <span class="ag2g-chip" aria-disabled="true">{{ v.option1 | escape }}<span class="visually-hidden"> sold out</span></span>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+        <a class="ag2g-btn" href="{{ product.url }}" data-ag2g-reveal style="--i: 5">
+          {{- section.settings.button_label | default: 'Shop now' | escape -}}
+          {%- render 'ag2g-arrow' -%}
+        </a>
+        <ul class="ag2g-spot__perks" data-ag2g-reveal style="--i: 6">
+          {%- if settings.free_shipping_threshold > 0 -%}
+            <li>Free U.S. shipping over {{ settings.free_shipping_threshold | times: 100 | money_without_trailing_zeros }}</li>
+          {%- endif -%}
+          {%- if settings.return_window_days > 0 -%}
+            <li>{{ settings.return_window_days }}-day returns</li>
+          {%- endif -%}
+        </ul>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "AG2G 3D spotlight",
+  "tag": "div",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "If the product has a 3D model (.glb) it is shown as a rotating model. Otherwise its photo sits on a 3D card." },
+    { "type": "collection", "id": "collection", "label": "Fallback collection", "info": "Its first product is used when no product is picked." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Featured drop" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the product title." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Heavyweight fleece, a clean fit and a message that speaks for itself." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+    { "type": "text", "id": "ghost_text", "label": "Large background word", "default": "Essential" },
+    { "type": "text", "id": "chip_title", "label": "Floating tag title", "default": "5.0 ★" },
+    { "type": "text", "id": "chip_text", "label": "Floating tag text", "default": "Rated by customers" }
+  ],
+  "presets": [{ "name": "AG2G 3D spotlight" }]
+}
+{% endschema %}

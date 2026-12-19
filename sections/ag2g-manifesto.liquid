@@ -1,0 +1,46 @@
+{%- liquid
+  assign words = section.settings.text | strip_newlines | split: ' '
+  assign highlight = section.settings.highlight | downcase | split: ' '
+-%}
+<section class="ag2g-section ag2g-manifesto{% if section.settings.dark %} ag2g-dark{% endif %}">
+  <div class="ag2g-wrap ag2g-manifesto__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="ag2g-eyebrow" data-ag2g-reveal>{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <p class="ag2g-manifesto__text" data-ag2g-scrub style="--n: {{ words.size }}">
+      {%- for word in words -%}
+        {%- assign bare = word | downcase | remove: '.' | remove: ',' -%}
+        <span class="w{% if highlight contains bare %} hl{% endif %}" style="--i: {{ forloop.index0 }}">{{ word | escape }}</span>{{ ' ' }}
+      {%- endfor -%}
+    </p>
+    {%- if section.settings.note != blank or section.settings.button_label != blank -%}
+      <div class="ag2g-manifesto__foot" data-ag2g-reveal>
+        {%- if section.settings.note != blank -%}<p>{{ section.settings.note | escape }}</p>{%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a class="ag2g-btn {% if section.settings.dark %}{% else %}ag2g-btn--ink{% endif %}" href="{{ section.settings.button_link | default: routes.root_url }}">
+            {{- section.settings.button_label | escape -}}
+            {%- render 'ag2g-arrow' -%}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AG2G manifesto",
+  "tag": "div",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Why we exist" },
+    { "type": "textarea", "id": "text", "label": "Statement", "default": "Every rep. Every snap. Every win. We do not play for the applause. All glory to God." },
+    { "type": "text", "id": "highlight", "label": "Words to highlight", "info": "Separate words with spaces.", "default": "glory god" },
+    { "type": "textarea", "id": "note", "label": "Note", "default": "\"Whatever you do, do it all for the glory of God.\" 1 Corinthians 10:31" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Our story" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "dark", "label": "Dark background", "default": false }
+  ],
+  "presets": [{ "name": "AG2G manifesto" }]
+}
+{% endschema %}

@@ -1,0 +1,70 @@
+<section class="ag2g-section ag2g-ath{% if section.settings.flip %} ag2g-ath--flip{% endif %}" aria-labelledby="ag2g-ath-{{ section.id }}">
+  <div class="ag2g-ath__grid">
+    <div class="ag2g-ath__media">
+      {%- render 'ag2g-image', image: section.settings.image, sizes: '(min-width: 900px) 50vw, 100vw' -%}
+    </div>
+    <div class="ag2g-ath__body">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="ag2g-eyebrow" data-ag2g-reveal>{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 class="ag2g-display ag2g-ath__title" id="ag2g-ath-{{ section.id }}" data-ag2g-reveal style="--i: 1">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="ag2g-ath__text" data-ag2g-reveal style="--i: 2">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      {%- assign names = section.settings.names | split: ',' -%}
+      {%- if names.size > 0 -%}
+        <ul class="ag2g-ath__names" data-ag2g-reveal style="--i: 3">
+          {%- for name in names -%}<li>{{ name | strip | escape }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="ag2g-stats" data-ag2g-reveal style="--i: 4">
+          {%- for block in section.blocks -%}
+            <li class="ag2g-stat" {{ block.shopify_attributes }}>
+              <span class="ag2g-stat__num" data-ag2g-count>{{ block.settings.number | escape }}</span>
+              <span class="ag2g-stat__label">{{ block.settings.label | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <div data-ag2g-reveal style="--i: 5">
+          <a class="ag2g-btn" href="{{ section.settings.button_link | default: routes.root_url }}">
+            {{- section.settings.button_label | escape -}}
+            {%- render 'ag2g-arrow' -%}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AG2G athletes",
+  "tag": "div",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "checkbox", "id": "flip", "label": "Image on the right", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Worn by champions" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Athletes who give God the glory" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "names", "label": "Names", "info": "Separate with commas." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Our story" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "700+" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Cities worldwide" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "AG2G athletes", "blocks": [{ "type": "stat" }] }]
+}
+{% endschema %}

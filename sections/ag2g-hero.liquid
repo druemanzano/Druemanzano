@@ -1,0 +1,107 @@
+{%- liquid
+  assign lines = section.settings.heading | newline_to_br | split: '<br />'
+  assign panel_count = 0
+  if section.settings.video != blank or section.settings.image_1 != blank
+    assign panel_count = 1
+  endif
+  if section.settings.image_2 != blank
+    assign panel_count = panel_count | plus: 1
+  endif
+  if section.settings.image_3 != blank
+    assign panel_count = panel_count | plus: 1
+  endif
+-%}
+<section class="ag2g-section ag2g-hero" aria-label="{{ section.settings.heading | strip_newlines | remove: '*' | escape }}">
+  <div class="ag2g-wrap ag2g-hero__inner">
+    <div class="ag2g-hero__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="ag2g-eyebrow ag2g-hero__fade" style="--i: 0">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="ag2g-display ag2g-hero__title">
+        {%- for line in lines -%}
+          {%- assign text = line | strip -%}
+          {%- if text == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign first_char = text | slice: 0 -%}
+          <span class="ag2g-hero__line{% if first_char == '*' %} ag2g-hero__line--accent{% endif %}" style="--i: {{ forloop.index0 }}"><span>{{ text | remove_first: '*' | escape }}</span></span>
+        {%- endfor -%}
+      </h1>
+      {%- if section.settings.text != blank -%}
+        <p class="ag2g-hero__sub ag2g-hero__fade" style="--i: 1">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      <div class="ag2g-hero__cta ag2g-hero__fade" style="--i: 2">
+        {%- if section.settings.button_label != blank -%}
+          <a class="ag2g-btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+            {{- section.settings.button_label | escape -}}
+            {%- render 'ag2g-arrow' -%}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.button_2_label != blank -%}
+          <a class="ag2g-btn ag2g-btn--ghost" href="{{ section.settings.button_2_link | default: routes.all_products_collection_url }}">
+            {{- section.settings.button_2_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.proof_1 != blank or section.settings.proof_2 != blank or section.settings.proof_3 != blank -%}
+        <ul class="ag2g-hero__proof ag2g-hero__fade" style="--i: 3">
+          {%- if section.settings.proof_1 != blank -%}
+            <li><span class="ag2g-stars" aria-hidden="true">★★★★★</span> {{ section.settings.proof_1 | escape }}</li>
+          {%- endif -%}
+          {%- if section.settings.proof_2 != blank -%}<li>{{ section.settings.proof_2 | escape }}</li>{%- endif -%}
+          {%- if section.settings.proof_3 != blank -%}<li>{{ section.settings.proof_3 | escape }}</li>{%- endif -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    {%- if panel_count > 0 -%}
+      <div class="ag2g-hero__panels" data-count="{{ panel_count }}">
+        {%- if section.settings.video != blank -%}
+          <div class="ag2g-hero__panel">
+            {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1600x' }}
+          </div>
+        {%- elsif section.settings.image_1 != blank -%}
+          <div class="ag2g-hero__panel">
+            {%- render 'ag2g-image', image: section.settings.image_1, sizes: '(min-width: 990px) 36vw, 100vw', eager: true -%}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.image_2 != blank -%}
+          <div class="ag2g-hero__panel">
+            {%- render 'ag2g-image', image: section.settings.image_2, sizes: '(min-width: 990px) 36vw, 1px' -%}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.image_3 != blank -%}
+          <div class="ag2g-hero__panel">
+            {%- render 'ag2g-image', image: section.settings.image_3, sizes: '(min-width: 990px) 36vw, 1px' -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AG2G hero",
+  "tag": "div",
+  "class": "ag2g-hero-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "The Christian athlete brand" },
+    { "type": "textarea", "id": "heading", "label": "Headline", "info": "One line per row. Start a row with * to draw it as an outline.", "default": "All Glory\n*To God" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Built for athletes. Worn by believers. Streetwear and training gear that gives Him the glory." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop new arrivals" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "button_2_label", "label": "Second button label", "default": "Best sellers" },
+    { "type": "url", "id": "button_2_link", "label": "Second button link" },
+    { "type": "header", "content": "Media" },
+    { "type": "video", "id": "video", "label": "Video", "info": "Optional. Replaces the first image. Keep it short, muted and under 10 MB." },
+    { "type": "image_picker", "id": "image_1", "label": "Image 1 (also the mobile background)" },
+    { "type": "image_picker", "id": "image_2", "label": "Image 2 (desktop)" },
+    { "type": "image_picker", "id": "image_3", "label": "Image 3 (desktop)" },
+    { "type": "header", "content": "Trust line" },
+    { "type": "text", "id": "proof_1", "label": "Rating text", "default": "5.0 from 190+ reviews" },
+    { "type": "text", "id": "proof_2", "label": "Second item", "default": "Worn by pro athletes" },
+    { "type": "text", "id": "proof_3", "label": "Third item", "default": "Free U.S. shipping over $99" }
+  ],
+  "presets": [{ "name": "AG2G hero" }]
+}
+{% endschema %}
