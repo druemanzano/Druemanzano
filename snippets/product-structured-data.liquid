@@ -1,0 +1,137 @@
+{%- doc -%}
+  Outputs Product / ProductGroup JSON-LD for Google merchant listings and AI shopping agents.
+  Replaces the plain `structured_data` filter so we can add review ratings, return policy and
+  per-variant size/color data.
+
+  Ratings are read from Shopify's standard reviews metafields (reviews.rating, reviews.rating_count),
+  which Loox and most review apps can sync.
+
+  @param {object} product - The product to describe.
+{%- enddoc -%}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_url = request.origin | append: product.url
+  assign group_id = product_url | append: '#product'
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value
+  assign has_variants = false
+  if product.has_only_default_variant == false
+    assign has_variants = true
+  endif
+
+  assign color_index = nil
+  assign size_index = nil
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name contains 'color' or option_name contains 'colour'
+      assign color_index = forloop.index0
+    elsif option_name contains 'size'
+      assign size_index = forloop.index0
+    endif
+  endfor
+
+  assign description = product.description | strip_html | strip_newlines | replace: '&nbsp;', ' ' | strip | truncate: 5000
+-%}
+
+{%- capture return_policy -%}
+  {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "US",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": {{ settings.return_window_days | default: 30 }},
+    "returnMethod": "https://schema.org/ReturnByMail",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+{%- endcapture -%}
+
+{%- capture shipping_details -%}
+  {%- if settings.free_shipping_threshold > 0 -%}
+    {
+      "@type": "OfferShippingDetails",
+      "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" },
+      "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": {{ cart.currency.iso_code | json }} },
+      "eligibleTransactionVolume": {
+        "@type": "PriceSpecification",
+        "minPrice": {{ settings.free_shipping_threshold }},
+        "priceCurrency": {{ cart.currency.iso_code | json }}
+      }
+    }
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture offer_common -%}
+  "priceCurrency": {{ cart.currency.iso_code | json }},
+  "itemCondition": "https://schema.org/NewCondition",
+  "seller": { "@type": "Organization", "name": {{ shop.name | json }} },
+  "hasMerchantReturnPolicy": {{ return_policy }}
+  {%- if shipping_details != blank -%},
+  "shippingDetails": {{ shipping_details }}{%- endif -%}
+{%- endcapture -%}
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": {% if has_variants %}"ProductGroup"{% else %}"Product"{% endif %},
+    "@id": {{ group_id | json }},
+    "name": {{ product.title | json }},
+    "url": {{ product_url | json }},
+    "description": {{ description | json }},
+    "brand": { "@type": "Brand", "name": {{ product.vendor | default: shop.name | json }} },
+    {%- if product.type != blank %}
+    "category": {{ product.type | json }},
+    {%- endif %}
+    "image": [
+      {%- for image in product.images limit: 6 -%}
+        {{ image | image_url: width: 1600 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ],
+    {%- if rating != blank and rating_count > 0 %}
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": {{ rating.rating | json }},
+      "bestRating": {{ rating.scale_max | json }},
+      "worstRating": {{ rating.scale_min | json }},
+      "reviewCount": {{ rating_count | json }}
+    },
+    {%- endif %}
+    {%- if has_variants %}
+    "productGroupID": {{ product.id | json }},
+    "variesBy": [
+      {%- if color_index != nil %}"https://schema.org/color"{% if size_index != nil %},{% endif %}{% endif -%}
+      {%- if size_index != nil %}"https://schema.org/size"{% endif -%}
+    ],
+    "hasVariant": [
+      {%- for variant in product.variants -%}
+        {
+          "@type": "Product",
+          "@id": {{ product_url | append: '?variant=' | append: variant.id | append: '#variant' | json }},
+          "name": {{ variant.name | default: product.title | json }},
+          {%- if variant.sku != blank %}"sku": {{ variant.sku | json }},{% endif %}
+          {%- if variant.barcode != blank %}"gtin": {{ variant.barcode | json }},{% endif %}
+          {%- if color_index != nil %}"color": {{ variant.options[color_index] | json }},{% endif %}
+          {%- if size_index != nil %}"size": {{ variant.options[size_index] | json }},{% endif %}
+          "image": {{ variant.featured_image | default: product.featured_image | image_url: width: 1600 | prepend: 'https:' | json }},
+          "offers": {
+            "@type": "Offer",
+            "url": {{ product_url | append: '?variant=' | append: variant.id | json }},
+            "price": {{ variant.price | divided_by: 100.0 | json }},
+            "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+            {{ offer_common }}
+          }
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+    {%- else %}
+    {%- if current_variant.sku != blank %}"sku": {{ current_variant.sku | json }},{% endif %}
+    {%- if current_variant.barcode != blank %}"gtin": {{ current_variant.barcode | json }},{% endif %}
+    "offers": {
+      "@type": "Offer",
+      "url": {{ product_url | json }},
+      "price": {{ current_variant.price | divided_by: 100.0 | json }},
+      "availability": "https://schema.org/{% if current_variant.available %}InStock{% else %}OutOfStock{% endif %}",
+      {{ offer_common }}
+    }
+    {%- endif %}
+  }
+</script>

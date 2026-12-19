@@ -2117,5 +2117,55 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "Store info & SEO",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Used in structured data that Google and AI shopping assistants read."
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free U.S. shipping threshold (store currency, 0 to hide)",
+        "default": 99
+      },
+      {
+        "type": "number",
+        "id": "return_window_days",
+        "label": "Return window (days)",
+        "default": 30
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_url",
+        "label": "Facebook URL",
+        "default": "https://www.facebook.com/AG2Gapparel/"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram_url",
+        "label": "Instagram URL",
+        "default": "https://www.instagram.com/ag2g/"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok_url",
+        "label": "TikTok URL",
+        "default": "https://www.tiktok.com/@ag2gapparel"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_url",
+        "label": "YouTube URL"
+      },
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Customer support email",
+        "default": "ag2gapparel@gmail.com"
+      }
+    ]
   }
 ]

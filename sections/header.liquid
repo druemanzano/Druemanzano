@@ -325,15 +325,39 @@
 
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": {{ routes.root_url | prepend: request.origin | append: '#organization' | json }},
     "name": {{ shop.name | json }},
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
     {% endif %}
-    "url": {{ request.origin | append: page.url | json }}
+    {%- capture same_as -%}
+      {%- if settings.social_instagram_url != blank -%}{{ settings.social_instagram_url | json }},{%- endif -%}
+      {%- if settings.social_tiktok_url != blank -%}{{ settings.social_tiktok_url | json }},{%- endif -%}
+      {%- if settings.social_facebook_url != blank -%}{{ settings.social_facebook_url | json }},{%- endif -%}
+      {%- if settings.social_youtube_url != blank -%}{{ settings.social_youtube_url | json }},{%- endif -%}
+    {%- endcapture -%}
+    {%- if same_as != blank %}
+      "sameAs": [{{ same_as | remove_last: ',' }}],
+    {%- endif %}
+    {%- if settings.support_email != blank %}
+      "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": {{ settings.support_email | json }} },
+    {%- endif %}
+    "url": {{ routes.root_url | prepend: request.origin | json }}
   }
 </script>
+{%- if request.page_type == 'index' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "url": {{ routes.root_url | prepend: request.origin | json }},
+      "publisher": { "@id": {{ routes.root_url | prepend: request.origin | append: '#organization' | json }} }
+    }
+  </script>
+{%- endif -%}
 
 <header-component
   id="header-component"
