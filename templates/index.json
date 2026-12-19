@@ -9,132 +9,6 @@
  */
 {
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
-      "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
-          "settings": {
-            "text": "<h1>All Glory<br>To God</h1>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h1",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "{{ settings.color_palette.background }}",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
-          "settings": {
-            "label": "Shop now",
-            "link": "shopify://collections/christian-apparel",
-            "open_in_new_tab": false,
-            "style_class": "button",
-            "custom_button_background": "{{ settings.color_palette.background }}",
-            "custom_button_text": "{{ settings.color_palette.foreground }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
-        },
-        "subheading_ag2g": {
-          "type": "text",
-          "name": "Subheading",
-          "settings": {
-            "text": "<p>Built for athletes. Worn by believers. Christian streetwear and training wear made to be seen.</p>",
-            "width": "fit-content",
-            "max_width": "narrow",
-            "alignment": "left",
-            "type_preset": "paragraph",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "{{ settings.color_palette.background }}",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "button_hoodies_ag2g": {
-          "type": "button",
-          "name": "t:names.button",
-          "settings": {
-            "label": "Best sellers",
-            "link": "shopify://collections/christian-apparel",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0, 0, 0, 0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "text_YLPk4p",
-        "subheading_ag2g",
-        "button_H9gpTf",
-        "button_hoodies_ag2g"
-      ],
-      "name": "t:names.hero",
-      "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "link": "",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
-        "section_width": "full-width",
-        "section_height": "full-screen",
-        "section_height_custom": 50,
-        "toggle_overlay": true,
-        "overlay_color": "#00000099",
-        "overlay_style": "gradient",
-        "gradient_direction": "to top",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 48,
-        "padding-block-end": 56,
-        "image_1": "shopify://shop_images/3715CCF5-6B78-4EAF-BE72-A2C7EBD76DE5.jpg"
-      }
-    },
     "product_list_fa6P9H": {
       "type": "product-list",
       "blocks": {
@@ -349,209 +223,45 @@
         "padding-block-end": 18
       }
     },
-    "collections_ag2g": {
-      "type": "collection-list",
-      "settings": {
-        "collection_list": [
-          "christian-t-shirts",
-          "christian-hoodies",
-          "christian-longsleeves",
-          "christian-bottoms"
-        ],
-        "layout_type": "bento",
-        "columns": 4,
-        "mobile_columns": "2",
-        "carousel_on_mobile": false,
-        "section_width": "full-width",
-        "padding-block-start": 48,
-        "padding-block-end": 48,
-        "bento_gap": 4
-      },
+    "athletes_ag2g": {
+      "type": "ag2g-athletes",
       "blocks": {
-        "group_Lg9LkF": {
-          "type": "group",
-          "name": "t:names.header",
+        "s1": {
+          "type": "stat",
           "settings": {
-            "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 16,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "text_bc98Wh": {
-              "type": "text",
-              "name": "t:names.text",
-              "settings": {
-                "text": "<h2>Shop the lineup</h2>",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "padding-block-start": 0,
-                "padding-block-end": 16,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              }
-            }
-          },
-          "block_order": [
-            "text_bc98Wh"
-          ]
+            "number": "700+",
+            "label": "Cities worldwide"
+          }
         },
-        "static-collection-card": {
-          "type": "_collection-card",
-          "name": "t:names.collection_card",
-          "static": true,
+        "s2": {
+          "type": "stat",
           "settings": {
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "flex-end",
-            "placement": "on_image",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0
-          },
-          "blocks": {
-            "collection-card-image": {
-              "type": "_collection-card-image",
-              "name": "t:names.collection_card_image",
-              "static": true,
-              "settings": {
-                "image_ratio": "adapt"
-              }
-            },
-            "collection-title": {
-              "type": "collection-title",
-              "name": "t:names.collection_title",
-              "settings": {
-                "type_preset": "h3",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "uppercase",
-                "wrap": "pretty",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "background": false,
-                "background_color": "#ffffff",
-                "padding-block-start": 4,
-                "padding-block-end": 16,
-                "padding-inline-start": 16,
-                "padding-inline-end": 8
-              }
-            }
-          },
-          "block_order": [
-            "collection-title"
-          ]
+            "number": "50K+",
+            "label": "Community followers"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "number": "190+",
+            "label": "Five-star reviews"
+          }
         }
       },
       "block_order": [
-        "group_Lg9LkF"
-      ]
-    },
-    "athletes_ag2g": {
-      "type": "media-with-content",
+        "s1",
+        "s2",
+        "s3"
+      ],
       "settings": {
-        "media_width": "wide",
-        "media_height": "80svh"
-      },
-      "blocks": {
-        "media": {
-          "type": "_media-without-appearance",
-          "static": true,
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/IMG_7551.jpg"
-          }
-        },
-        "content": {
-          "type": "_content-without-appearance",
-          "static": true,
-          "settings": {
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "space-between"
-          },
-          "blocks": {
-            "caption": {
-              "type": "text",
-              "name": "Caption",
-              "settings": {
-                "text": "<p>Worn by champions</p>",
-                "type_preset": "h6"
-              }
-            },
-            "group": {
-              "type": "group",
-              "settings": {
-                "height": "fit"
-              },
-              "blocks": {
-                "heading": {
-                  "type": "text",
-                  "name": "Heading",
-                  "settings": {
-                    "text": "<h2>Athletes who give God the glory</h2>",
-                    "type_preset": "h3"
-                  }
-                },
-                "text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Manny Pacquiao, 8-division boxing world champion. Ryan “Hollywood” Williams, Alabama wide receiver. Jimmy Horn Jr. They compete for something bigger, and so do you.</p>",
-                    "max_width": "narrow",
-                    "type_preset": "rte"
-                  }
-                }
-              },
-              "block_order": [
-                "heading",
-                "text"
-              ]
-            },
-            "button": {
-              "type": "button",
-              "settings": {
-                "label": "Our story",
-                "link": "shopify://pages/about-us",
-                "style_class": "button-unstyled"
-              }
-            }
-          },
-          "block_order": [
-            "caption",
-            "group",
-            "button"
-          ]
-        }
+        "image": "shopify://shop_images/82A536A9-F546-4260-8B31-0014C63A3F67.jpg",
+        "flip": false,
+        "eyebrow": "Worn by champions",
+        "heading": "Athletes who give God the glory",
+        "text": "Manny Pacquiao, 8-division boxing world champion. Ryan “Hollywood” Williams, Alabama wide receiver. Jimmy Horn Jr. They compete for something bigger, and so do you.",
+        "names": "Manny Pacquiao, Ryan Williams, Jimmy Horn Jr.",
+        "button_label": "Our story",
+        "button_link": "shopify://pages/about-us"
       }
     },
     "hoodies_ag2g": {
@@ -950,16 +660,218 @@
       "block_order": [
         "jumbo_ag2g"
       ]
+    },
+    "hero_ag2g": {
+      "type": "ag2g-hero",
+      "settings": {
+        "eyebrow": "The Christian athlete brand",
+        "heading": "All Glory\n*To God",
+        "text": "Built for athletes. Worn by believers. Streetwear and training gear that gives Him the glory.",
+        "button_label": "Shop new arrivals",
+        "button_link": "shopify://collections/christian-apparel",
+        "button_2_label": "Best sellers",
+        "button_2_link": "shopify://collections/best-sellers-2",
+        "image_1": "shopify://shop_images/9C42F39D-40AC-46EF-B14D-3824ABE322BF.jpg",
+        "image_2": "shopify://shop_images/57AD57FF-796C-47F9-B6A1-B01039FDF277.jpg",
+        "image_3": "shopify://shop_images/A555EECF-76CD-4914-AE7D-D752AE57DDD6.jpg",
+        "proof_1": "5.0 from 190+ reviews",
+        "proof_2": "Worn by pro athletes",
+        "proof_3": "Free U.S. shipping over $99"
+      }
+    },
+    "spotlight_ag2g": {
+      "type": "ag2g-spotlight",
+      "settings": {
+        "product": "all-glory-to-god-essential-hoodie-black",
+        "collection": "christian-hoodies",
+        "eyebrow": "Featured drop",
+        "heading": "The Essential hoodie",
+        "text": "Heavyweight fleece, a clean fit and a message that speaks for itself. The hoodie the whole lineup is built around.",
+        "button_label": "Shop the hoodie",
+        "ghost_text": "Essential",
+        "chip_title": "5.0 ★",
+        "chip_text": "Rated by customers"
+      }
+    },
+    "categories_ag2g": {
+      "type": "ag2g-categories",
+      "blocks": {
+        "tees": {
+          "type": "category",
+          "settings": {
+            "collection": "christian-t-shirts",
+            "label": "Tees",
+            "image": "shopify://shop_images/image_00272e27-048b-43cc-9f5c-58bd5079dba0.jpg"
+          }
+        },
+        "hoodies": {
+          "type": "category",
+          "settings": {
+            "collection": "christian-hoodies",
+            "label": "Hoodies"
+          }
+        },
+        "longsleeves": {
+          "type": "category",
+          "settings": {
+            "collection": "christian-longsleeves",
+            "label": "Long sleeves"
+          }
+        },
+        "bottoms": {
+          "type": "category",
+          "settings": {
+            "collection": "christian-bottoms",
+            "label": "Bottoms"
+          }
+        }
+      },
+      "block_order": [
+        "tees",
+        "hoodies",
+        "longsleeves",
+        "bottoms"
+      ],
+      "settings": {
+        "heading": "Shop the lineup",
+        "link_label": "View all",
+        "link": "shopify://collections/christian-apparel"
+      }
+    },
+    "manifesto_ag2g": {
+      "type": "ag2g-manifesto",
+      "settings": {
+        "eyebrow": "Why we exist",
+        "text": "Every rep. Every snap. Every win. We do not play for the applause. All glory to God.",
+        "highlight": "glory god",
+        "note": "\"Whatever you do, do it all for the glory of God.\" 1 Corinthians 10:31",
+        "button_label": "Our story",
+        "button_link": "shopify://pages/about-us",
+        "dark": false
+      }
+    },
+    "proof_ag2g": {
+      "type": "ag2g-proof",
+      "blocks": {
+        "q0": {
+          "type": "quote",
+          "settings": {
+            "quote": "AG2G is the only clothes I wear that actually has meaning to it.",
+            "author": "@anthonybluesanchez",
+            "role": ""
+          }
+        },
+        "q1": {
+          "type": "quote",
+          "settings": {
+            "quote": "To me it's everything I stand for. All glory 2 God.",
+            "author": "@tone_sosa",
+            "role": ""
+          }
+        },
+        "q2": {
+          "type": "quote",
+          "settings": {
+            "quote": "I wear AG2G because He allows me to glorify Him.",
+            "author": "@syveonwilkerson",
+            "role": "Athlete"
+          }
+        },
+        "q3": {
+          "type": "quote",
+          "settings": {
+            "quote": "Such a great brand and platform to show off God and a reminder to give Him the glory.",
+            "author": "@ashrielkd",
+            "role": ""
+          }
+        },
+        "q4": {
+          "type": "quote",
+          "settings": {
+            "quote": "AG2G is an opportunity to represent my faith while doing what I love to do on the field.",
+            "author": "@georgedagr8",
+            "role": "Athlete"
+          }
+        },
+        "q5": {
+          "type": "quote",
+          "settings": {
+            "quote": "AG2G is a lifestyle. It ain't just a product or brand.",
+            "author": "@rloaaading",
+            "role": ""
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {
+        "heading": "The community speaks",
+        "score": "5.0 from 190+ reviews"
+      }
+    },
+    "usp_ag2g": {
+      "type": "ag2g-usp",
+      "blocks": {
+        "u1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Free U.S. shipping",
+            "text": "On orders over $99"
+          }
+        },
+        "u2": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "30-day returns",
+            "text": "On unworn items"
+          }
+        },
+        "u3": {
+          "type": "item",
+          "settings": {
+            "icon": "star",
+            "title": "Printed in-house",
+            "text": "Made with care, every order"
+          }
+        },
+        "u4": {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Shop Pay, Apple Pay and cards"
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2",
+        "u3",
+        "u4"
+      ],
+      "settings": {}
     }
   },
   "order": [
-    "hero_jVaWmY",
+    "hero_ag2g",
     "marquee_ag2g",
     "product_list_fa6P9H",
-    "collections_ag2g",
+    "spotlight_ag2g",
+    "categories_ag2g",
     "hoodies_ag2g",
+    "manifesto_ag2g",
     "athletes_ag2g",
     "tees_ag2g",
+    "proof_ag2g",
+    "usp_ag2g",
     "jumbo_ag2g"
   ]
 }

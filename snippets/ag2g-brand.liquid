@@ -1,65 +1,18 @@
 {%- doc -%}
-  AG2G brand layer: heavy athletic display type, pill buttons, scroll-reveal motion.
-  Kept in one snippet so Horizon updates stay easy to merge.
+  AG2G brand layer: display font, design tokens and the small interaction script.
+  Styles live in assets/ag2g.css and behaviour in assets/ag2g.js so Horizon updates stay easy to merge.
 {%- enddoc -%}
-{%- liquid
-  assign display_font = settings.type_heading_font | font_modify: 'weight', '900'
-  if display_font == blank
-    assign display_font = settings.type_heading_font | font_modify: 'weight', 'bolder'
-  endif
--%}
-{%- if display_font -%}
-  {{ display_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
-{%- endif -%}
+{{ 'ag2g-display.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
 <style>
-  {% if display_font %}{{ display_font | font_face: font_display: 'swap' }}{% endif %}
-  :root {
-    --ag2g-blue: #0397fd;
-    --ag2g-ink: #111111;
-    --ag2g-display: {% if display_font %}{{ display_font.family }}, {{ display_font.fallback_families }}{% else %}var(--font-heading--family){% endif %};
+  @font-face {
+    font-family: 'AG2G Display';
+    src: url('{{ 'ag2g-display.woff2' | asset_url }}') format('woff2');
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-style: normal;
+    font-display: swap;
   }
-
-  /* Athletic display type: big, heavy, tight, uppercase */
-  h1, .h1, h2, .h2,
-  .jumbo-text, .text-block--h1, .text-block--h2 {
-    font-family: var(--ag2g-display);
-    font-weight: {% if display_font %}{{ display_font.weight }}{% else %}800{% endif %};
-    text-transform: uppercase;
-    letter-spacing: -0.035em;
-    line-height: 0.9;
-  }
-  .hero h1, .hero .h1 {
-    font-size: clamp(3.25rem, 11vw, 9.5rem);
-  }
-  h2, .h2 { font-size: clamp(2rem, 5vw, 3.75rem); }
-
-  /* Pill buttons, solid ink */
-  .button, .button-secondary, .shopify-payment-button__button--unbranded {
-    border-radius: 999px;
-    padding-inline: 1.6em;
-    font-weight: 600;
-    letter-spacing: 0;
-  }
-
-  /* Sale / badges in brand blue */
-  .product-badges__badge, .badge { background: var(--ag2g-blue); color: #fff; }
-
-  /* Edge-to-edge product imagery with a soft studio tile */
-  .product-card__image, .card-gallery img { background: #f5f5f5; }
-
-  /* Motion: compositor-only, CSS scroll-driven, no JS. Only small elements animate,
-     never whole sections, so carousels and sticky elements stay smooth. */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      main .product-card, main .collection-card__inner, main .media-with-content h2 {
-        animation: ag2g-rise linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 35%;
-      }
-      @keyframes ag2g-rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
-    }
-    .product-card img { transition: scale .5s cubic-bezier(.2,.7,.2,1); will-change: auto; }
-  }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
+{{ 'ag2g.css' | asset_url | stylesheet_tag }}
+<script>document.documentElement.classList.add('ag2g-js');</script>
+<script src="{{ 'ag2g.js' | asset_url }}" defer></script>

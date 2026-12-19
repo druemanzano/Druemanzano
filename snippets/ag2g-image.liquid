@@ -1,0 +1,24 @@
+{%- doc -%}
+  Responsive image with width and height set, so nothing shifts while it loads.
+
+  @param {image} image - Image, product media or collection image
+  @param {string} [sizes] - The sizes attribute
+  @param {string} [alt] - Alt text override
+  @param {boolean} [eager] - Load immediately at high priority (above the fold only)
+{%- enddoc -%}
+{%- if image != blank -%}
+  {%- liquid
+    assign img_alt = alt | default: image.alt | escape
+    assign ratio = image.aspect_ratio | default: 0.8
+    assign img_height = 1200 | divided_by: ratio | round
+  -%}
+  <img
+    src="{{ image | image_url: width: 1200 }}"
+    srcset="{{ image | image_url: width: 480 }} 480w, {{ image | image_url: width: 800 }} 800w, {{ image | image_url: width: 1200 }} 1200w, {{ image | image_url: width: 1800 }} 1800w, {{ image | image_url: width: 2400 }} 2400w"
+    sizes="{{ sizes | default: '100vw' }}"
+    width="1200"
+    height="{{ img_height }}"
+    alt="{{ img_alt }}"
+    {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}
+  >
+{%- endif -%}
