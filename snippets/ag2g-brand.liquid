@@ -1,0 +1,64 @@
+{%- doc -%}
+  AG2G brand layer: heavy athletic display type, pill buttons, scroll-reveal motion.
+  Kept in one snippet so Horizon updates stay easy to merge.
+{%- enddoc -%}
+{%- liquid
+  assign display_font = settings.type_heading_font | font_modify: 'weight', '900'
+  if display_font == blank
+    assign display_font = settings.type_heading_font | font_modify: 'weight', 'bolder'
+  endif
+-%}
+<style>
+  {% if display_font %}{{ display_font | font_face: font_display: 'swap' }}{% endif %}
+  :root {
+    --ag2g-blue: #0397fd;
+    --ag2g-ink: #111111;
+    --ag2g-display: {% if display_font %}{{ display_font.family }}, {{ display_font.fallback_families }}{% else %}var(--font-heading--family){% endif %};
+  }
+
+  /* Athletic display type: big, heavy, tight, uppercase */
+  h1, .h1, h2, .h2,
+  .jumbo-text, .text-block--h1, .text-block--h2 {
+    font-family: var(--ag2g-display);
+    font-weight: {% if display_font %}{{ display_font.weight }}{% else %}800{% endif %};
+    text-transform: uppercase;
+    letter-spacing: -0.035em;
+    line-height: 0.9;
+  }
+  .hero h1, .hero .h1 {
+    font-size: clamp(3.25rem, 11vw, 9.5rem);
+  }
+  h2, .h2 { font-size: clamp(2rem, 5vw, 3.75rem); }
+
+  /* Pill buttons, solid ink */
+  .button, .button-secondary, .shopify-payment-button__button--unbranded {
+    border-radius: 999px;
+    padding-inline: 1.6em;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  /* Sale / badges in brand blue */
+  .product-badges__badge, .badge { background: var(--ag2g-blue); color: #fff; }
+
+  /* Edge-to-edge product imagery with a soft studio tile */
+  .product-card__image, .card-gallery img { background: #f5f5f5; }
+
+  /* Scroll reveal */
+  @media (prefers-reduced-motion: no-preference) {
+    .ag2g-reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+    .ag2g-reveal.is-visible { opacity: 1; transform: none; }
+  }
+</style>
+<script>
+  (() => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    const init = () => document.querySelectorAll('main .shopify-section:not(:first-child)').forEach((el) => {
+      el.classList.add('ag2g-reveal'); io.observe(el);
+    });
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
+  })();
+</script>

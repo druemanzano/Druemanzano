@@ -16,7 +16,7 @@
           "type": "text",
           "name": "t:names.heading",
           "settings": {
-            "text": "<h1>All Glory To God</h1>",
+            "text": "<h1>All Glory<br>To God</h1>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -42,7 +42,7 @@
           "type": "button",
           "name": "t:names.button",
           "settings": {
-            "label": "Shop best sellers",
+            "label": "Shop now",
             "link": "shopify://collections/christian-apparel",
             "open_in_new_tab": false,
             "style_class": "button",
@@ -60,7 +60,7 @@
           "type": "text",
           "name": "Subheading",
           "settings": {
-            "text": "<p>Christian streetwear and athletic wear for athletes and believers. Printed in-house in San Diego and Charlotte.</p>",
+            "text": "<p>Built for athletes. Worn by believers. Christian streetwear and training wear made to be seen.</p>",
             "width": "fit-content",
             "max_width": "narrow",
             "alignment": "left",
@@ -86,8 +86,8 @@
           "type": "button",
           "name": "t:names.button",
           "settings": {
-            "label": "Shop hoodies",
-            "link": "shopify://collections/christian-hoodies",
+            "label": "Best sellers",
+            "link": "shopify://collections/christian-apparel",
             "open_in_new_tab": false,
             "style_class": "button-custom",
             "custom_button_background": "rgba(0, 0, 0, 0)",
@@ -118,20 +118,20 @@
         "horizontal_alignment": "space-between",
         "vertical_alignment": "flex-end",
         "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
+        "horizontal_alignment_flex_direction_column": "flex-start",
         "vertical_alignment_flex_direction_column": "flex-end",
         "gap": 24,
-        "section_width": "page-width",
-        "section_height": "large",
+        "section_width": "full-width",
+        "section_height": "full-screen",
         "section_height_custom": 50,
         "toggle_overlay": true,
-        "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
+        "overlay_color": "#00000099",
+        "overlay_style": "gradient",
+        "gradient_direction": "to top",
         "blurred_reflection": false,
         "reflection_opacity": 75,
-        "padding-block-start": 120,
-        "padding-block-end": 72,
+        "padding-block-start": 48,
+        "padding-block-end": 56,
         "image_1": "shopify://shop_images/3715CCF5-6B78-4EAF-BE72-A2C7EBD76DE5.jpg"
       }
     },
@@ -174,7 +174,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h2>Best sellers</h2>",
+                "text": "<h2>Trending now</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -199,7 +199,7 @@
               "type": "_product-list-button",
               "name": "t:names.product_list_button",
               "settings": {
-                "label": "View all",
+                "label": "Shop all",
                 "open_in_new_tab": false,
                 "style_class": "button-unstyled",
                 "width": "fit-content",
@@ -304,9 +304,9 @@
       "name": "t:names.featured_collection",
       "settings": {
         "collection": "christian-apparel",
-        "layout_type": "grid",
+        "layout_type": "carousel",
         "carousel_on_mobile": false,
-        "max_products": 8,
+        "max_products": 12,
         "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
@@ -314,11 +314,11 @@
         "rows_gap": 24,
         "icons_style": "arrow",
         "icons_shape": "none",
-        "section_width": "page-width",
+        "section_width": "full-width",
         "horizontal_alignment": "flex-start",
         "gap": 28,
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding-block-start": 56,
+        "padding-block-end": 24
       }
     },
     "marquee_ag2g": {
@@ -327,21 +327,27 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Free U.S. shipping over $99 · Printed in-house · 30-day returns · All Glory To God ·</p>",
+            "text": "<p>Faith · Style · Comfort · Free U.S. shipping over $99 · Printed in-house · </p>",
             "type_preset": "custom",
             "font": "var(--font-heading--family)",
-            "font_size": "var(--font-size--h4)",
+            "font_size": "var(--font-size--h3)",
             "line_height": "tight",
             "letter_spacing": "tight",
             "case": "uppercase",
             "wrap": "nowrap",
-            "width": "fit-content"
+            "width": "fit-content",
+            "text_color": "#ffffff"
           }
         }
       },
       "block_order": [
         "text"
-      ]
+      ],
+      "settings": {
+        "background_color": "#111111",
+        "padding-block-start": 18,
+        "padding-block-end": 18
+      }
     },
     "collections_ag2g": {
       "type": "collection-list",
@@ -352,13 +358,14 @@
           "christian-longsleeves",
           "christian-bottoms"
         ],
-        "layout_type": "grid",
+        "layout_type": "bento",
         "columns": 4,
         "mobile_columns": "2",
         "carousel_on_mobile": false,
-        "section_width": "page-width",
-        "padding-block-start": 24,
-        "padding-block-end": 24
+        "section_width": "full-width",
+        "padding-block-start": 48,
+        "padding-block-end": 48,
+        "bento_gap": 4
       },
       "blocks": {
         "group_Lg9LkF": {
@@ -395,7 +402,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<h2>Shop by category</h2>",
+                "text": "<h2>Shop the lineup</h2>",
                 "type_preset": "rte",
                 "font": "var(--font-body--family)",
                 "font_size": "",
@@ -443,21 +450,21 @@
               "type": "collection-title",
               "name": "t:names.collection_title",
               "settings": {
-                "type_preset": "rte",
+                "type_preset": "h3",
                 "font": "var(--font-body--family)",
                 "font_size": "",
                 "line_height": "normal",
                 "letter_spacing": "normal",
-                "case": "none",
+                "case": "uppercase",
                 "wrap": "pretty",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
-                "background": true,
+                "background": false,
                 "background_color": "#ffffff",
                 "padding-block-start": 4,
-                "padding-block-end": 4,
-                "padding-inline-start": 8,
+                "padding-block-end": 16,
+                "padding-inline-start": 16,
                 "padding-inline-end": 8
               }
             }
@@ -474,8 +481,8 @@
     "athletes_ag2g": {
       "type": "media-with-content",
       "settings": {
-        "media_width": "medium",
-        "media_height": "60svh"
+        "media_width": "wide",
+        "media_height": "80svh"
       },
       "blocks": {
         "media": {
@@ -586,7 +593,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h2>Hoodies</h2>",
+                "text": "<h2>Hoodie season</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -611,7 +618,7 @@
               "type": "_product-list-button",
               "name": "t:names.product_list_button",
               "settings": {
-                "label": "View all",
+                "label": "Shop all",
                 "open_in_new_tab": false,
                 "style_class": "button-unstyled",
                 "width": "fit-content",
@@ -716,9 +723,9 @@
       "name": "t:names.featured_collection",
       "settings": {
         "collection": "christian-hoodies",
-        "layout_type": "grid",
+        "layout_type": "carousel",
         "carousel_on_mobile": false,
-        "max_products": 8,
+        "max_products": 12,
         "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
@@ -726,11 +733,11 @@
         "rows_gap": 24,
         "icons_style": "arrow",
         "icons_shape": "none",
-        "section_width": "page-width",
+        "section_width": "full-width",
         "horizontal_alignment": "flex-start",
         "gap": 28,
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding-block-start": 56,
+        "padding-block-end": 24
       }
     },
     "tees_ag2g": {
@@ -772,7 +779,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h2>T-shirts</h2>",
+                "text": "<h2>Essential tees</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -797,7 +804,7 @@
               "type": "_product-list-button",
               "name": "t:names.product_list_button",
               "settings": {
-                "label": "View all",
+                "label": "Shop all",
                 "open_in_new_tab": false,
                 "style_class": "button-unstyled",
                 "width": "fit-content",
@@ -902,9 +909,9 @@
       "name": "t:names.featured_collection",
       "settings": {
         "collection": "christian-t-shirts",
-        "layout_type": "grid",
+        "layout_type": "carousel",
         "carousel_on_mobile": false,
-        "max_products": 8,
+        "max_products": 12,
         "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
@@ -912,12 +919,37 @@
         "rows_gap": 24,
         "icons_style": "arrow",
         "icons_shape": "none",
-        "section_width": "page-width",
+        "section_width": "full-width",
         "horizontal_alignment": "flex-start",
         "gap": 28,
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding-block-start": 56,
+        "padding-block-end": 24
       }
+    },
+    "jumbo_ag2g": {
+      "type": "section",
+      "settings": {
+        "section_width": "full-width",
+        "padding-block-start": 64,
+        "padding-block-end": 32
+      },
+      "blocks": {
+        "jumbo_ag2g": {
+          "type": "jumbo-text",
+          "settings": {
+            "text": "All Glory To God",
+            "font": "heading",
+            "alignment": "center",
+            "line_height": "0.8",
+            "letter_spacing": "-0.03em",
+            "case": "uppercase",
+            "text_effect": "reveal"
+          }
+        }
+      },
+      "block_order": [
+        "jumbo_ag2g"
+      ]
     }
   },
   "order": [
@@ -925,8 +957,9 @@
     "marquee_ag2g",
     "product_list_fa6P9H",
     "collections_ag2g",
-    "athletes_ag2g",
     "hoodies_ag2g",
-    "tees_ag2g"
+    "athletes_ag2g",
+    "tees_ag2g",
+    "jumbo_ag2g"
   ]
 }
